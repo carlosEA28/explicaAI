@@ -31,6 +31,7 @@ func (api *ExplicaServer) Register(server *echo.Echo) {
 	server.GET("/summaries", api.ListSummaries)
 	server.GET("/summaries/:externalId", api.GetSummaryByExternalID)
 	server.DELETE("/summaries/:externalId", api.DeleteSummaryByExternalID)
+	registerDocumentationRoutes(server)
 }
 
 func (api *ExplicaServer) Upload(c echo.Context) error {

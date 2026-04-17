@@ -1,0 +1,277 @@
+openapi: 3.0.3
+info:
+  title: ExplicAI API
+  version: 1.0.0
+  description: |
+    API para upload de audios de reuniao e acompanhamento da geracao de resumos com IA.
+
+    O endpoint `POST /upload` cria um registro inicial com status `RECEIVED_FILE`
+    e inicia o processamento em background (transcricao + sumarizacao).
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Summaries
+    description: Operacoes de upload, consulta e remocao de resumos
+paths:
+  /upload:
+    post:
+      tags:
+        - Summaries
+      summary: Faz upload de audio
+      description: |
+        Aceita arquivo de audio, cria um resumo inicial e dispara o processamento com IA.
+        Extensoes aceitas: `.mp3`, `.mp4`, `.mpeg`, `.mpga`, `.m4a`, `.wav`, `.webm`.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "201":
+          description: Resumo criado e processamento iniciado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SummarySimpleOutput"
+              examples:
+                created:
+                  value:
+                    externalId: "9156fe73-c692-4834-bf58-7474b878a634"
+                    status: "RECEIVED_FILE"
+                    createdAt: "2025-01-25T15:04:05Z"
+                    updatedAt: "2025-01-25T15:04:05Z"
+                    progress: 33
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /summaries:
+    get:
+      tags:
+        - Summaries
+      summary: Lista todos os resumos
+      responses:
+        "200":
+          description: Lista de resumos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SummaryListOutput"
+              examples:
+                list:
+                  value:
+                    data:
+                      - externalId: "9156fe73-c692-4834-bf58-7474b878a634"
+                        status: "SUMMARIZED"
+                        createdAt: "2025-01-25T15:04:05Z"
+                        updatedAt: "2025-01-25T15:06:20Z"
+                        progress: 100
+                        title: "Resumo da reuniao"
+                        description: "Principais pontos discutidos"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /summaries/{externalId}:
+    get:
+      tags:
+        - Summaries
+      summary: Busca resumo por externalId
+      parameters:
+        - $ref: "#/components/parameters/ExternalID"
+      responses:
+        "200":
+          description: Resumo encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SummaryDetailedOutput"
+              examples:
+                found:
+                  value:
+                    externalId: "9156fe73-c692-4834-bf58-7474b878a634"
+                    status: "SUMMARIZED"
+                    createdAt: "2025-01-25T15:04:05Z"
+                    updatedAt: "2025-01-25T15:06:20Z"
+                    progress: 100
+                    title: "Resumo da reuniao"
+                    description: "Principais pontos discutidos"
+                    briefResume: "Resumo breve"
+                    mediumResume: "Resumo medio"
+                    fullText: "Texto completo organizado"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+    delete:
+      tags:
+        - Summaries
+      summary: Remove resumo por externalId
+      parameters:
+        - $ref: "#/components/parameters/ExternalID"
+      responses:
+        "200":
+          description: Resumo removido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteSummaryResponse"
+              examples:
+                deleted:
+                  value:
+                    message: "summary has been removed"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+components:
+  parameters:
+    ExternalID:
+      name: externalId
+      in: path
+      required: true
+      description: UUID externo do resumo
+      schema:
+        type: string
+        format: uuid
+        example: "9156fe73-c692-4834-bf58-7474b878a634"
+
+  schemas:
+    SummaryStatus:
+      type: string
+      description: Estado de processamento do resumo
+      enum:
+        - RECEIVED_FILE
+        - TRANSCRIBED
+        - TRANSCRIBED_FAILED
+        - SUMMARIZED
+        - SUMMARIZED_FAILED
+
+    SummarySimpleOutput:
+      type: object
+      required:
+        - externalId
+        - status
+        - createdAt
+        - updatedAt
+        - progress
+      properties:
+        externalId:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/SummaryStatus"
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+        title:
+          type: string
+        description:
+          type: string
+
+    SummaryDetailedOutput:
+      allOf:
+        - $ref: "#/components/schemas/SummarySimpleOutput"
+        - type: object
+          properties:
+            briefResume:
+              type: string
+            mediumResume:
+              type: string
+            fullText:
+              type: string
+
+    SummaryListOutput:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/SummarySimpleOutput"
+
+    DeleteSummaryResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: summary has been removed
+
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: Bad Request
+
+  responses:
+    BadRequest:
+      description: Requisicao invalida
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            badRequest:
+              value:
+                message: Bad Request
+
+    UnprocessableEntity:
+      description: Arquivo enviado nao pode ser processado
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            unprocessable:
+              value:
+                message: Unprocessable Entity
+
+    NotFound:
+      description: Recurso nao encontrado
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            notFound:
+              value:
+                message: Not Found
+
+    InternalServerError:
+      description: Erro interno do servidor
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            internal:
+              value:
+                message: Internal Server Error
