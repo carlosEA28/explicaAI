@@ -10,6 +10,8 @@ import (
 	"strings"
 
 	"github.com/carlosEA28/explicaAI/internal/application"
+	"github.com/carlosEA28/explicaAI/internal/gateway/repository"
+	"github.com/carlosEA28/explicaAI/internal/infrastucture/db"
 	infrastructureErrors "github.com/carlosEA28/explicaAI/internal/infrastucture/errors"
 	"github.com/carlosEA28/explicaAI/internal/infrastucture/logs"
 	"github.com/google/uuid"
@@ -17,11 +19,27 @@ import (
 )
 
 type ExplicaServer struct {
-	db *sql.DB
+	repository *db.Summary
 }
 
-func NewExplicaServer(db *sql.DB) *ExplicaServer {
-	return &ExplicaServer{db: db}
+func NewExplicaServer(database *sql.DB) *ExplicaServer {
+	return &ExplicaServer{repository: db.NewSummaryWithDB(database)}
+}
+
+type summaryResponse struct {
+	ID          string      `json:"id"`
+	CreatedAt   interface{} `json:"createdAt"`
+	Status      string      `json:"status"`
+	Title       string      `json:"title"`
+	Description string      `json:"description"`
+	Brief       string      `json:"brief"`
+	Medium      string      `json:"medium"`
+	FullText    string      `json:"fullText"`
+	Progress    int32       `json:"progress"`
+}
+
+func summaryJSON(s repository.SummaryOutput) summaryResponse {
+	return summaryResponse{s.ExternalID.String(), s.CreatedAt, s.Status, s.Title.String, s.Description.String, s.BriefResume.String, s.MediumResume.String, s.FullText.String, s.Progress.Int32}
 }
 
 func (api *ExplicaServer) Register(server *echo.Echo) {
@@ -34,11 +52,14 @@ func (api *ExplicaServer) Register(server *echo.Echo) {
 func (api *ExplicaServer) DeleteSummaryById(ctx *echo.Context) error {
 	id := ctx.Param("id")
 
-	if _, err := uuid.Parse(id); err != nil {
+	parsedID, err := uuid.Parse(id)
+	if err != nil {
 		return infrastructureErrors.Handle(ctx, application.ExternalIDIsInvalid)
 	}
 
-	// TODO: delete summary by id
+	if err := api.repository.DeleteSummaryByExternalID(ctx.Request().Context(), parsedID); err != nil {
+		return infrastructureErrors.Handle(ctx, err)
+	}
 
 	return ctx.NoContent(http.StatusNoContent)
 }
@@ -51,14 +72,24 @@ func (api *ExplicaServer) GetSummaryById(ctx *echo.Context) error {
 		return infrastructureErrors.Handle(ctx, application.ExternalIDIsInvalid)
 	}
 
-	// TODO: get summary by id
-
-	return ctx.JSON(http.StatusOK, parsedId)
+	summary, err := api.repository.GetSummaryByExternalID(ctx.Request().Context(), parsedId)
+	if err != nil {
+		return infrastructureErrors.Handle(ctx, err)
+	}
+	return ctx.JSON(http.StatusOK, summaryJSON(*summary))
 }
 
 func (api *ExplicaServer) GetSummaries(ctx *echo.Context) error {
 
-	return ctx.JSON(http.StatusOK, nil)
+	items, err := api.repository.GetSummaries(ctx.Request().Context())
+	if err != nil {
+		return infrastructureErrors.Handle(ctx, err)
+	}
+	result := make([]summaryResponse, 0, len(items))
+	for _, item := range items {
+		result = append(result, summaryJSON(item))
+	}
+	return ctx.JSON(http.StatusOK, result)
 }
 
 func (api *ExplicaServer) Upload(ctx *echo.Context) error {
@@ -67,9 +98,7 @@ func (api *ExplicaServer) Upload(ctx *echo.Context) error {
 		return infrastructureErrors.Handle(ctx, err)
 	}
 
-	// TODO: init flow
-
-	return ctx.JSON(http.StatusCreated, nil)
+	return ctx.JSON(http.StatusNotImplemented, map[string]string{"message": "O processamento de áudio ainda não está disponível."})
 }
 
 func (api *ExplicaServer) getFileFromRequest(ctx context.Context, c *echo.Context) ([]byte, error) {

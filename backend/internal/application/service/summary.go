@@ -16,6 +16,10 @@ type SummaryUseCase interface {
 	DeleteSummaryByExternalID(ctx context.Context, externalID uuid.UUID) error
 }
 
+type SummarySimpleOutput = repository.SummaryCreateOutput
+type SummaryListOutput = []repository.SummaryOutput
+type SummaryDetailedOutput = repository.SummaryOutput
+
 type Summary struct {
 	audioTranscript audiotranscript.AudioTranscript
 	summarize       summarize.Summarize

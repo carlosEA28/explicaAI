@@ -20,6 +20,10 @@ type Summary struct {
 	migrationErr error
 }
 
+func NewSummaryWithDB(database *sql.DB) *Summary {
+	return &Summary{database: database}
+}
+
 func NewSummary(databaseUrl string) *Summary {
 	db, err := sql.Open("postgres", databaseUrl)
 
