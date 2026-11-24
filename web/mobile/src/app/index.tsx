@@ -1,98 +1,30 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import type { Summary } from '@/data/summaries';
+import { listSummaries } from '@/lib/api';
+import { dateStamp, duration } from '@/lib/format';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
+type Filter = 'Todos' | 'Prontos' | 'Em andamento';
 export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
+  const [summaries, setSummaries] = useState<Summary[]>([]);
+  const [error, setError] = useState('');
+  useEffect(() => { listSummaries(process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8080').then(setSummaries).catch(() => setError('Não foi possível conectar ao servidor.')); }, []);
+  const [filter, setFilter] = useState<Filter>('Todos');
+  const [query, setQuery] = useState('');
+  const visible = useMemo(() => summaries.filter((item) => (filter === 'Todos' || (filter === 'Prontos' ? item.status === 'ready' : item.status === 'processing')) && `${item.title} ${item.participants.join(' ')}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [filter, query, summaries]);
+  return <SafeAreaView style={s.screen} edges={['top']}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
+    <View style={s.header}><View style={s.brandIcon}><View style={s.wave}>{[8, 15, 21, 12].map((h) => <View key={h} style={[s.bar, { height: h }]} />)}</View></View><Text style={s.brand}>explica<Text style={s.accent}>ai</Text></Text><Text style={s.headerNote}>SUAS REUNIÕES,{'\n'}COM MAIS CLAREZA</Text></View>
+    <View style={s.intro}><Text style={s.title}>Uma boa conversa{'\n'}merece ser <Text style={s.titleAccent}>lembrada.</Text></Text><Text style={s.description}>Seus áudios, transformados em ideias que ficam.</Text></View>
+    <View style={s.searchWrap}><Text style={s.searchIcon}>⌕</Text><TextInput accessibilityLabel="Buscar reuniões" placeholder="Buscar por título ou participante" placeholderTextColor="#81778e" value={query} onChangeText={setQuery} style={s.search} returnKeyType="search" />{query ? <Pressable accessibilityRole="button" accessibilityLabel="Limpar busca" onPress={() => setQuery('')} hitSlop={10}><Text style={s.clear}>×</Text></Pressable> : null}</View>
+    <View style={s.sectionHead}><View><Text style={s.sectionTitle}>Suas reuniões</Text><Text style={s.sectionSub}>Tudo o que vale revisitar.</Text></View><Text style={s.count}>{summaries.length} no total</Text></View>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.filters}>{(['Todos', 'Prontos', 'Em andamento'] as Filter[]).map((item) => <Pressable key={item} accessibilityRole="button" accessibilityState={{ selected: filter === item }} onPress={() => setFilter(item)} style={[s.filter, filter === item && s.filterActive]}><Text style={[s.filterText, filter === item && s.filterTextActive]}>{item}</Text></Pressable>)}</ScrollView>
+    <View style={s.list}>{error ? <Text style={s.description}>{error}</Text> : null}{visible.map((item) => { const date = dateStamp(item.createdAt); return <Link key={item.id} href={{ pathname: '/resumos/[id]', params: { id: item.id } }} asChild><Pressable style={({ pressed }) => [s.entry, pressed && { opacity: 0.7 }]} accessibilityLabel={`Abrir ${item.title}`}><View style={s.date}><Text style={s.day}>{date.day}</Text><Text style={s.month}>{date.month}</Text></View><View style={s.entryBody}><View style={s.entryTop}><Text style={[s.status, { color: item.status === 'ready' ? '#0f7b66' : '#5b21b6' }]}>{item.status === 'ready' ? '●  PRONTO' : '●  EM ANDAMENTO'}</Text><Text style={s.arrow}>↗</Text></View><Text style={s.entryTitle}>{item.title}</Text><Text style={s.meta}>{duration(item.durationSec)}  ·  {item.participants.length} participantes</Text>{item.status === 'processing' && <><View style={s.track}><View style={[s.progress, { width: `${item.progress ?? 0}%` }]} /></View><Text style={s.stage}>{item.stage}</Text></>}</View></Pressable></Link>; })}
+    {!visible.length && <View style={s.empty}><Text style={s.emptyTitle}>Nenhuma reunião encontrada</Text><Text style={s.description}>Tente outra busca ou escolha um filtro diferente.</Text><Pressable onPress={() => { setFilter('Todos'); setQuery(''); }}><Text style={s.reset}>Ver todas as reuniões</Text></Pressable></View>}</View>
+    <Text style={s.footer}>EXPLICAAI</Text>
+  </ScrollView></SafeAreaView>;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+const s = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: '#f7f5fb' }, content: { paddingHorizontal: 22, paddingBottom: 40, maxWidth: 680, width: '100%', alignSelf: 'center' }, header: { flexDirection: 'row', alignItems: 'center', paddingVertical: 20, borderBottomWidth: 1, borderColor: '#e4ddf0' }, brandIcon: { width: 34, height: 34, borderRadius: 10, backgroundColor: '#5b21b6', justifyContent: 'center', alignItems: 'center', marginRight: 9 }, wave: { flexDirection: 'row', alignItems: 'flex-end', gap: 2 }, bar: { width: 2, borderRadius: 2, backgroundColor: '#fff' }, brand: { color: '#191524', fontSize: 22, fontWeight: '800', letterSpacing: -1 }, accent: { color: '#5b21b6' }, headerNote: { marginLeft: 'auto', textAlign: 'right', color: '#675e79', fontSize: 9, lineHeight: 13, letterSpacing: 0.8, fontWeight: '700' }, intro: { paddingTop: 34, paddingBottom: 26 }, title: { fontFamily: 'serif', fontSize: 35, lineHeight: 43, letterSpacing: -0.8, color: '#191524' }, titleAccent: { color: '#5b21b6', fontStyle: 'italic' }, description: { fontSize: 15, lineHeight: 23, color: '#675e79', marginTop: 12 }, searchWrap: { height: 54, backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: '#e4ddf0', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16 }, searchIcon: { color: '#5b21b6', fontSize: 29, lineHeight: 32, marginRight: 10 }, search: { flex: 1, color: '#191524', fontSize: 14, height: '100%' }, clear: { color: '#675e79', fontSize: 24 }, sectionHead: { marginTop: 38, marginBottom: 19, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }, sectionTitle: { fontFamily: 'serif', fontSize: 27, color: '#191524' }, sectionSub: { color: '#675e79', fontSize: 13, marginTop: 4 }, count: { color: '#675e79', fontSize: 12, marginBottom: 3 }, filters: { gap: 8, paddingBottom: 20 }, filter: { paddingHorizontal: 16, paddingVertical: 11, borderRadius: 30, borderWidth: 1, borderColor: '#e4ddf0', backgroundColor: '#fff', minHeight: 44 }, filterActive: { backgroundColor: '#5b21b6', borderColor: '#5b21b6' }, filterText: { color: '#675e79', fontSize: 13, fontWeight: '600' }, filterTextActive: { color: '#fff' }, list: { borderTopWidth: 1, borderColor: '#e4ddf0' }, entry: { flexDirection: 'row', gap: 16, paddingVertical: 21, borderBottomWidth: 1, borderColor: '#e4ddf0' }, date: { width: 42, alignItems: 'center', paddingTop: 3 }, day: { fontFamily: 'serif', fontSize: 25, lineHeight: 30, color: '#191524' }, month: { fontSize: 10, fontWeight: '700', letterSpacing: 1, color: '#675e79' }, entryBody: { flex: 1 }, entryTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, status: { fontSize: 10, fontWeight: '700', letterSpacing: 0.7 }, arrow: { color: '#5b21b6', fontSize: 20 }, entryTitle: { color: '#191524', fontSize: 17, lineHeight: 23, fontWeight: '700', marginTop: 5 }, meta: { fontSize: 13, color: '#675e79', marginTop: 8 }, track: { height: 4, backgroundColor: '#ece4fa', borderRadius: 5, marginTop: 15 }, progress: { height: 4, borderRadius: 5, backgroundColor: '#5b21b6' }, stage: { fontSize: 12, color: '#675e79', marginTop: 7 }, empty: { paddingVertical: 30 }, emptyTitle: { fontSize: 17, fontWeight: '700', color: '#191524' }, reset: { color: '#5b21b6', fontWeight: '700', marginTop: 18 }, footer: { color: '#675e79', fontSize: 10, lineHeight: 18, letterSpacing: 0.4, marginTop: 40 },
 });
