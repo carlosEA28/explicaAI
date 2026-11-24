@@ -13,7 +13,7 @@ func OpenPostgres(ctx context.Context) (*sql.DB, error) {
 	dsn := os.Getenv("DATABASE_URL")
 	if dsn == "" {
 		host := getEnv("DB_HOST", "localhost")
-		port := getEnv("DB_PORT", "5432")
+		port := getEnv("DB_PORT", "5433")
 		user := getEnv("DB_USER", "explicaai")
 		password := getEnv("DB_PASSWORD", "explicaai")
 		dbname := getEnv("DB_NAME", "explicaai")
