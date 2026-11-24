@@ -31,18 +31,6 @@ func NewApplication() *Application {
 	server := echo.New()
 	api.NewExplicaServer(db).Register(server)
 
-	config := echo.StartConfig{
-		HideBanner: true,
-		HidePort:   true,
-	}
-
-	// Iniciar o servidor com a configuração
-	go func() {
-		if err := config.Start(ctx, server); err != nil {
-			log.Fatal(err)
-		}
-	}()
-
 	logger := logs.StartLog()
 
 	initMiddlewares(server, logger)
