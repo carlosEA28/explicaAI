@@ -1,12 +1,26 @@
 {
   "version": 2,
   "skills": {
+    "docker-practices": {
+      "source": "fabricioveronez/harness-publico",
+      "commit": "38066eeb27d4e7bebd8435a2a300b112e598296d",
+      "sourceType": "github",
+      "skillPath": "plugins/devops/skills/docker-practices/SKILL.md",
+      "computedHash": "5e9f0e6e480d8e9c0d3594cebfcdc4ad597c51e0c6bc5144f06c8093900b8094"
+    },
     "grill-me": {
       "source": "mattpocock/skills",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "sourceType": "github",
       "skillPath": "skills/productivity/grill-me/SKILL.md",
       "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9"
+    },
+    "pipeline-github-actions": {
+      "source": "fabricioveronez/harness-publico",
+      "commit": "38066eeb27d4e7bebd8435a2a300b112e598296d",
+      "sourceType": "github",
+      "skillPath": "plugins/devops/skills/pipeline-github-actions/SKILL.md",
+      "computedHash": "3618459c31354c1dad57bcb0f5650b15c471095ccb331637d730cd88f920bc68"
     }
   }
 }

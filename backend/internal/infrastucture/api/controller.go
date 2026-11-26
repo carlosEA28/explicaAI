@@ -43,10 +43,15 @@ func summaryJSON(s repository.SummaryOutput) summaryResponse {
 }
 
 func (api *ExplicaServer) Register(server *echo.Echo) {
+	server.GET("/health", api.Health)
 	server.POST("/upload", api.Upload)
 	server.GET("/summaries", api.GetSummaries)
 	server.GET("/summaries/:id", api.GetSummaryById)
 	server.DELETE("/summaries/:id", api.DeleteSummaryById)
+}
+
+func (api *ExplicaServer) Health(ctx *echo.Context) error {
+	return ctx.NoContent(http.StatusOK)
 }
 
 func (api *ExplicaServer) DeleteSummaryById(ctx *echo.Context) error {
