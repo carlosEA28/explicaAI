@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T20:25:19Z",
+  "title": "Design System: ExplicaAI",
+  "extensions": {
+    "colorMeta": {
+      "lilac-paper": {
+        "role": "neutral",
+        "displayName": "Papel Lavanda",
+        "canonical": "#f7f5fb",
+        "tonalRamp": [
+          "#1f1b28",
+          "#382b53",
+          "#523b7f",
+          "#6a49ad",
+          "#8b6fc3",
+          "#ae9cd1",
+          "#d0c7e2",
+          "#f1f0f5"
+        ]
+      },
+      "pure-surface": {
+        "role": "neutral",
+        "displayName": "Superfície Pura",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#212121",
+          "#3f3f3f",
+          "#5d5d5d",
+          "#7b7b7b",
+          "#999999",
+          "#b7b7b7",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "violet-mist": {
+        "role": "neutral",
+        "displayName": "Névoa Violeta",
+        "canonical": "#f4f0fc",
+        "tonalRamp": [
+          "#1e172b",
+          "#35215e",
+          "#4b2892",
+          "#612dc9",
+          "#8357da",
+          "#a98de0",
+          "#cec0e9",
+          "#f1eef6"
+        ]
+      },
+      "violet-soft": {
+        "role": "neutral",
+        "displayName": "Violeta Suave",
+        "canonical": "#ece4fa",
+        "tonalRamp": [
+          "#1e172b",
+          "#36205e",
+          "#4e2693",
+          "#652acb",
+          "#8655dc",
+          "#ab8ce1",
+          "#cfbfea",
+          "#f1eef6"
+        ]
+      },
+      "violet-line": {
+        "role": "neutral",
+        "displayName": "Linha Violeta",
+        "canonical": "#d9cdf0",
+        "tonalRamp": [
+          "#1f1929",
+          "#372658",
+          "#4f3288",
+          "#673cba",
+          "#8864cd",
+          "#ac95d8",
+          "#cfc4e5",
+          "#f1eff5"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Violeta de Ação",
+        "canonical": "#5b21b6",
+        "tonalRamp": [
+          "#1f172b",
+          "#381f5f",
+          "#512694",
+          "#6929cc",
+          "#8a55dc",
+          "#ad8ce1",
+          "#d0bfea",
+          "#f1eef6"
+        ]
+      },
+      "violet-deep": {
+        "role": "primary",
+        "displayName": "Violeta Profundo",
+        "canonical": "#45148f",
+        "tonalRamp": [
+          "#1f162c",
+          "#381c62",
+          "#512199",
+          "#6922d3",
+          "#8a4fe2",
+          "#ad88e5",
+          "#d0bdec",
+          "#f1eef7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#191524",
+        "tonalRamp": [
+          "#1f1d25",
+          "#39334b",
+          "#534872",
+          "#6c5c9a",
+          "#8d7fb2",
+          "#afa6c7",
+          "#d1ccdd",
+          "#f2f1f4"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta Suave",
+        "canonical": "#3e3652",
+        "tonalRamp": [
+          "#201e24",
+          "#3b3648",
+          "#564d6d",
+          "#706393",
+          "#9085ad",
+          "#b1aac3",
+          "#d2cedb",
+          "#f2f1f3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Mudo",
+        "canonical": "#675e79",
+        "tonalRamp": [
+          "#211f23",
+          "#3d3945",
+          "#5a5367",
+          "#766c89",
+          "#958ca5",
+          "#b4afbe",
+          "#d3d0d8",
+          "#f2f2f3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#e4ddf0",
+        "tonalRamp": [
+          "#201b27",
+          "#3a2d51",
+          "#553e7c",
+          "#6f4da8",
+          "#8f73bf",
+          "#b09ecf",
+          "#d1c8e0",
+          "#f2f0f4"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Filete Forte",
+        "canonical": "#d3c9e6",
+        "tonalRamp": [
+          "#1f1c27",
+          "#3a2e50",
+          "#54407a",
+          "#6d50a6",
+          "#8d75bd",
+          "#afa0cd",
+          "#d1c9e0",
+          "#f2f0f4"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Menta de Conclusão",
+        "canonical": "#0f7b66",
+        "tonalRamp": [
+          "#152d28",
+          "#1b6355",
+          "#1f9b83",
+          "#1fd7b3",
+          "#4ce5c7",
+          "#86e7d4",
+          "#bcede3",
+          "#eef7f5"
+        ]
+      },
+      "mint-soft": {
+        "role": "secondary",
+        "displayName": "Menta Clara",
+        "canonical": "#dcf4ec",
+        "tonalRamp": [
+          "#192924",
+          "#275747",
+          "#33866b",
+          "#3eb88f",
+          "#66ccaa",
+          "#96d7c1",
+          "#c4e5da",
+          "#eff5f3"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Perigo",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#2d1716",
+          "#62211c",
+          "#9a2920",
+          "#d42e21",
+          "#e3584e",
+          "#e68e87",
+          "#ecc0bd",
+          "#f7eeee"
+        ]
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Perigo Suave",
+        "canonical": "#fdecea",
+        "tonalRamp": [
+          "#2d1715",
+          "#652119",
+          "#9e291b",
+          "#dc2e1a",
+          "#e95948",
+          "#ea8e83",
+          "#eec0bb",
+          "#f7efee"
+        ]
+      },
+      "danger-line": {
+        "role": "tertiary",
+        "displayName": "Linha de Perigo",
+        "canonical": "#efb3ac",
+        "tonalRamp": [
+          "#2b1917",
+          "#5e2720",
+          "#933227",
+          "#ca3c2b",
+          "#db6456",
+          "#e0958d",
+          "#e9c4bf",
+          "#f6efee"
+        ]
+      },
+      "danger-ink": {
+        "role": "tertiary",
+        "displayName": "Tinta de Perigo",
+        "canonical": "#7a2018",
+        "tonalRamp": [
+          "#2b1917",
+          "#5e2520",
+          "#923028",
+          "#c9392c",
+          "#da6257",
+          "#e0948d",
+          "#e9c3c0",
+          "#f6efee"
+        ]
+      },
+      "danger-hover": {
+        "role": "tertiary",
+        "displayName": "Perigo Hover",
+        "canonical": "#8f1c12",
+        "tonalRamp": [
+          "#2d1716",
+          "#63211b",
+          "#9b291f",
+          "#d62e20",
+          "#e5594d",
+          "#e78e86",
+          "#ecc0bc",
+          "#f7efee"
+        ]
+      },
+      "focus": {
+        "role": "tertiary",
+        "displayName": "Foco",
+        "canonical": "#7c3aed",
+        "tonalRamp": [
+          "#1e152e",
+          "#351965",
+          "#4c1b9f",
+          "#6119dc",
+          "#8347ea",
+          "#a983ea",
+          "#cebbee",
+          "#f1edf7"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "Sobre Acento",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#212121",
+          "#3f3f3f",
+          "#5d5d5d",
+          "#7b7b7b",
+          "#999999",
+          "#b7b7b7",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Seleção",
+        "canonical": "#d9c8f8",
+        "tonalRamp": [
+          "#1e162d",
+          "#351c62",
+          "#4b1f9a",
+          "#6020d6",
+          "#834de4",
+          "#a987e6",
+          "#cdbcec",
+          "#f1eef7"
+        ]
+      },
+      "selection-ink": {
+        "role": "neutral",
+        "displayName": "Tinta da Seleção",
+        "canonical": "#2a1454",
+        "tonalRamp": [
+          "#1e182a",
+          "#36235b",
+          "#4e2c8e",
+          "#6433c3",
+          "#865cd5",
+          "#ab90dd",
+          "#cec1e7",
+          "#f1eff6"
+        ]
+      },
+      "scroll-thumb": {
+        "role": "neutral",
+        "displayName": "Polegar da Barra",
+        "canonical": "#cfc3e3",
+        "tonalRamp": [
+          "#201c27",
+          "#3b2e50",
+          "#56407a",
+          "#7050a5",
+          "#9075bc",
+          "#b1a0cd",
+          "#d2c9e0",
+          "#f2f0f4"
+        ]
+      },
+      "violet-soft-hover": {
+        "role": "neutral",
+        "displayName": "Violeta Suave Hover",
+        "canonical": "#e2d7f8",
+        "tonalRamp": [
+          "#1e172c",
+          "#341f5f",
+          "#4a2595",
+          "#5f28cd",
+          "#8254dd",
+          "#a88be2",
+          "#cdbfea",
+          "#f1eef6"
+        ]
+      },
+      "waveform": {
+        "role": "neutral",
+        "displayName": "Forma de Onda",
+        "canonical": "#c6b1ec",
+        "tonalRamp": [
+          "#1f182a",
+          "#37235b",
+          "#4f2d8d",
+          "#6633c2",
+          "#875dd4",
+          "#ac91dc",
+          "#cfc2e7",
+          "#f1eff6"
+        ]
+      },
+      "brand-ink": {
+        "role": "neutral",
+        "displayName": "Tinta da Marca",
+        "canonical": "#fbf9ff",
+        "tonalRamp": [
+          "#1c1230",
+          "#30116d",
+          "#420eac",
+          "#5405f0",
+          "#7837fa",
+          "#a279f4",
+          "#cab5f3",
+          "#f0edf8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título da biblioteca."
+      },
+      "reading-display": {
+        "displayName": "Display de Leitura",
+        "purpose": "Título de um resumo aberto."
+      },
+      "display-compact": {
+        "displayName": "Display Compacto",
+        "purpose": "Título de resumo em telas estreitas."
+      },
+      "headline": {
+        "displayName": "Manchete",
+        "purpose": "Faixa de envio e cabeçalho do índice."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Entradas do índice e subtítulos do resumo médio."
+      },
+      "subhead": {
+        "displayName": "Subtítulo",
+        "purpose": "Estado de processamento e destaques."
+      },
+      "reading": {
+        "displayName": "Leitura",
+        "purpose": "Parágrafos do resumo e falas da transcrição."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Texto de interface e apresentação."
+      },
+      "ui": {
+        "displayName": "Interface",
+        "purpose": "Botões, filtros, links e texto de apoio."
+      },
+      "caption": {
+        "displayName": "Legenda",
+        "purpose": "Metadados, byline e contagens."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos de seção e mês da data."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Nota de demonstração e contagens de filtro."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrada de elementos e resposta a hover."
+      },
+      {
+        "name": "state",
+        "value": "180ms ease",
+        "purpose": "Transição padrão de cor, borda e fundo."
+      },
+      {
+        "name": "wave-in",
+        "value": "750ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Desenho das barras da forma de onda na entrada."
+      },
+      {
+        "name": "wave-pulse",
+        "value": "1800ms ease-in-out infinite",
+        "purpose": "Pulso da forma de onda durante o envio."
+      },
+      {
+        "name": "status-pulse",
+        "value": "1500ms ease-in-out infinite",
+        "purpose": "Ponto de estado em processamento."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "page",
+        "value": "1200px"
+      },
+      {
+        "name": "wide",
+        "value": "980px"
+      },
+      {
+        "name": "compact",
+        "value": "720px"
+      },
+      {
+        "name": "narrow",
+        "value": "380px"
+      }
+    ],
+    "reducedMotion": "Todas as animações e transições são desligadas em prefers-reduced-motion: reduce; o scroll deixa de ser suave."
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Única ação principal da tela: enviar áudio.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 13V4.5\"/><path d=\"m6.25 8 3.75-3.75L13.75 8\"/><path d=\"M4 13.75v1.5a1.25 1.25 0 0 0 1.25 1.25h9.5A1.25 1.25 0 0 0 16 15.25v-1.5\"/></svg>Enviar áudio</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--violet); color: var(--on-accent); font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.18s ease; } .ds-btn-primary:hover { background: var(--violet-deep); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação de apoio dentro da faixa de envio e no masthead.",
+      "html": "<button class=\"ds-btn-secondary\">Enviar outro áudio</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--violet-soft); color: var(--violet-deep); font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.18s ease; } .ds-btn-secondary:hover { background: var(--violet-soft-hover); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Ações neutras de leitura: copiar, baixar e cancelar.",
+      "html": "<button class=\"ds-btn-quiet\">Copiar</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: transparent; color: var(--ink-soft); font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: border-color 0.18s ease, color 0.18s ease; } .ds-btn-quiet:hover { border-color: var(--violet); color: var(--violet); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Busca por título ou participante no masthead.",
+      "html": "<label class=\"ds-search\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8.75\" cy=\"8.75\" r=\"5.25\"/><path d=\"m12.75 12.75 3 3\"/></svg><input type=\"search\" placeholder=\"Buscar resumos\" aria-label=\"Buscar resumos\" /></label>",
+      "css": ".ds-search { position: relative; display: flex; align-items: center; width: 100%; max-width: 520px; height: 44px; padding: 0 16px 0 44px; background: var(--violet-mist); border: 1px solid transparent; border-radius: var(--radius-control); transition: background 0.18s ease, border-color 0.18s ease; } .ds-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; } .ds-search input { width: 100%; height: 100%; border: 0; background: transparent; color: var(--ink); font-family: var(--sans); font-size: 14px; outline: none; } .ds-search input::placeholder { color: var(--muted); opacity: 1; } .ds-search:focus-within { background: var(--pure-surface); border-color: var(--violet); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Filtro do índice com contagem; o ativo usa violeta suave.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip is-active\" aria-pressed=\"true\">Todas <span>5</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Prontos <span>4</span></button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--muted); font-family: var(--sans); font-size: 13px; cursor: pointer; transition: background 0.18s ease, color 0.18s ease; } .ds-chip span { font-size: 11px; font-variant-numeric: tabular-nums; } .ds-chip:hover { background: var(--violet-mist); color: var(--ink); } .ds-chip.is-active { background: var(--violet-soft); color: var(--violet-deep); font-weight: 600; } .ds-chip.is-active span { color: var(--violet); } .ds-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Acquisition Band",
+      "kind": "card",
+      "refersTo": "acquisition-band",
+      "description": "Faixa de envio em duas colunas, com forma de onda e etapas.",
+      "html": "<section class=\"ds-band\"><div class=\"ds-band-copy\"><h2>Traga uma reunião para a estante.</h2><p>Arraste um arquivo de áudio ou escolha no computador.</p><button class=\"ds-band-btn\">Escolher arquivo</button></div><div class=\"ds-band-visual\"><div class=\"ds-wave\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>mp3 · m4a · wav · webm · mp4 · mpeg · mpga</p></div></section>",
+      "css": ".ds-band { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); min-height: 214px; border: 1px solid var(--line-strong); border-radius: var(--radius-surface); overflow: hidden; background: var(--pure-surface); } .ds-band-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 26px 30px 22px; } .ds-band h2 { margin: 0 0 8px; max-width: 24ch; font-family: var(--serif); font-size: 28px; font-weight: 500; line-height: 1.16; letter-spacing: -0.02em; } .ds-band p { margin: 0; max-width: 46ch; font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--muted); } .ds-band-btn { align-self: flex-start; padding: 11px 18px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--violet); color: var(--on-accent); font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; } .ds-band-visual { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px 28px; border-left: 1px solid var(--line); background: var(--violet-mist); } .ds-wave { display: flex; align-items: center; gap: 3px; width: 100%; height: 56px; } .ds-wave span { flex: 1 1 0; min-width: 2px; max-width: 5px; height: 34px; border-radius: 999px; background: var(--waveform); } .ds-wave span:nth-child(2n) { height: 46px; } .ds-wave span:nth-child(3n) { height: 22px; }"
+    },
+    {
+      "name": "Index Entry",
+      "kind": "custom",
+      "refersTo": "index-entry",
+      "description": "Linha do índice: data em serifa, título, metadados e estado.",
+      "html": "<a class=\"ds-entry\" href=\"#\"><time class=\"ds-entry-date\"><span>21</span><small>NOV</small></time><div class=\"ds-entry-body\"><h3>Planejamento de infraestrutura</h3><p>28 min · Rafael Lima, Caio Ferreira e Luiza Prado</p></div><span class=\"ds-entry-status\"><i></i>Pronto</span></a>",
+      "css": ".ds-entry { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 26px; align-items: start; padding: 22px 16px 22px 8px; border-radius: 12px; color: var(--ink); text-decoration: none; transition: background 0.18s ease; } .ds-entry:hover { background: var(--violet-mist); } .ds-entry-date { display: flex; flex-direction: column; padding-top: 4px; line-height: 1; font-family: var(--serif); font-variant-numeric: tabular-nums; } .ds-entry-date span { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; } .ds-entry-date small { margin-top: 5px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); } .ds-entry h3 { margin: 0 0 6px; max-width: 48ch; font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.28; letter-spacing: -0.015em; } .ds-entry p { margin: 0; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); } .ds-entry-status { display: inline-flex; align-items: center; gap: 7px; padding-top: 6px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--mint); white-space: nowrap; } .ds-entry-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }"
+    },
+    {
+      "name": "Depth Switch",
+      "kind": "nav",
+      "refersTo": "filter-chip",
+      "description": "Escolha entre breve, médio e conversa inteira; sublinhado violeta no ativo.",
+      "html": "<div class=\"ds-depth\"><button class=\"is-active\" aria-pressed=\"true\">Breve</button><button aria-pressed=\"false\">Médio</button><button aria-pressed=\"false\">Conversa inteira</button></div>",
+      "css": ".ds-depth { display: flex; flex-wrap: wrap; gap: 8px 26px; border-bottom: 1px solid var(--line); } .ds-depth button { position: relative; padding: 0 0 12px; border: 0; background: none; font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: color 0.18s ease; } .ds-depth button:hover { color: var(--ink); } .ds-depth button.is-active { color: var(--ink); font-weight: 600; } .ds-depth button.is-active::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--violet); } .ds-depth button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Status Mark",
+      "kind": "chip",
+      "refersTo": "status-ready",
+      "description": "Ponto colorido e rótulo curto para o estado do resumo.",
+      "html": "<div class=\"ds-statuses\"><span class=\"ds-status is-ready\"><i></i>Concluído</span><span class=\"ds-status is-processing\"><i></i>Processando</span></div>",
+      "css": ".ds-statuses { display: flex; flex-wrap: wrap; gap: 18px; } .ds-status { display: inline-flex; align-items: center; gap: 7px; font-family: var(--sans); font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--ink-soft); } .ds-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; } .ds-status.is-ready { color: var(--mint); } .ds-status.is-processing { color: var(--violet); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A biblioteca de reuniões",
+    "overview": "O ExplicaAI se apresenta como uma estante de leituras, não como um painel de controle. A tela é feita de papel lavanda, filetes finos e texto — a interface recua para que os títulos das reuniões e o conteúdo transcrito conduzam. Nada flutua; nada compete com a leitura.\n\nA densidade é editorial: datas grandes em serifa, metadados discretos em sans, muito ar entre uma entrada e outra. O violeta aparece como tinta de ação e de progresso; a menta marca conclusão. O visitante deve reconhecer, sem instrução, que pode enviar um áudio e que cada reunião se abre em três profundidades.\n\nA referência de clima visual fornecida (violeta/lavanda, menta, superfícies macias) foi mantida como cor e voz. A estrutura de dashboard dessa referência — barra lateral, cartões de métrica e coluna de widgets — foi recusada de propósito.",
+    "keyCharacteristics": [
+      "Papel lavanda contínuo; superfícies brancas apenas onde há conteúdo a conter.",
+      "Serifa editorial (Literata) para títulos e leitura; sans (Schibsted Grotesk) para controles e metadados.",
+      "Zero sombras: hierarquia feita de filetes de 1px e camadas tonais.",
+      "Um único acento de ação (violeta) e um único acento de conclusão (menta).",
+      "Assinatura: o fio de forma de onda da faixa de envio, que se desenha e vira a trilha Recebido → Transcrito → Resumido."
+    ],
+    "rules": [
+      {
+        "name": "A Regra do Acento Único",
+        "body": "O violeta é a única cor de ação. Se um elemento pede clique, ele é violeta; se não pede, não é.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Verde que Só Conclui",
+        "body": "A menta nunca aparece em botões, links ou controles. Ela só confirma que algo terminou.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra das Duas Vozes",
+        "body": "Serifa só para o que se lê; sans só para o que se opera. Nunca use a serifa em botão, filtro ou metadado.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Data Primeiro",
+        "body": "No índice, a data é o primeiro sinal visual da entrada — maior que o título em corpo, sempre em serifa tabular.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Papel Contínuo",
+        "body": "O fundo é sempre o mesmo papel lavanda. Superfícies brancas só existem para conter um conteúdo interativo; nunca para decorar uma seção.",
+        "section": "layout"
+      },
+      {
+        "name": "A Regra do Filete",
+        "body": "Se você sentir vontade de adicionar uma sombra, adicione um filete de 1px. Se ainda faltar separação, mude o tom do fundo.",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra da Pílula para Comando",
+        "body": "Todo controle clicável é pílula. Toda superfície que contém conteúdo é canto suave.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do manter o papel lavanda como fundo de todas as rotas e o masthead fixo na mesma cor.",
+      "Do usar filetes de 1px (#e4ddf0 ou #d3c9e6) para separar; o cabeçalho do índice e o fim da leitura usam tinta (#191524).",
+      "Do reservar o violeta para ação/progresso e a menta para conclusão.",
+      "Do compor o índice como lista com data à esquerda, nunca como grade de cartões.",
+      "Do manter a medida de leitura entre 65ch e 75ch e a medida de interface em 62ch.",
+      "Do rotular qualquer conteúdo sintético como demonstração local."
+    ],
+    "donts": [
+      "Don't adicionar sombras, desfoques ou elevação; a hierarquia é tonal e linear.",
+      "Don't introduzir barra lateral, cartões de métrica ou coluna de widgets — a recusa ao dashboard é deliberada.",
+      "Don't usar a menta em botões, links ou filtros.",
+      "Don't usar a serifa em controles, chips, botões ou metadados.",
+      "Don't criar um segundo tom de ação; o violeta é o único.",
+      "Don't aplicar gradientes, vidro fosco ou bordas arredondadas acima de 16px fora dos controles em pílula."
+    ]
+  }
+}
