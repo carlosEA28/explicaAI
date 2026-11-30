@@ -55,7 +55,7 @@ Requisitos: Docker com Compose, Go, Node.js e npm.
 
 Cada componente pode servir para experimentar uma frente de deploy: hospedagem da API, banco gerenciado, publicação do frontend e distribuição do aplicativo mobile. Configure os clientes com a URL acessível da API e a API com a conexão ao banco do ambiente escolhido. Para uma página servida em HTTPS, use também uma URL HTTPS para a API.
 
-O [guia de infraestrutura](infra/README.md) reúne os comandos para subir a aplicação pelo Compose de `infra/`, iniciar o Floci, criar o bucket de state e executar `plan` e `apply` em dev e prod. O ambiente dev já chama o módulo de rede; prod ainda contém apenas provider, backend e variáveis. O guia também descreve a publicação do frontend em S3 e CloudFront previamente provisionados.
+O [guia de infraestrutura](infra/README.md) reúne os comandos para subir a aplicação pelo Compose de `infra/`, iniciar o Floci, criar o bucket de state e executar `plan` e `apply` em dev e prod. Os dois ambientes chamam os módulos de rede e Security Groups. O guia também descreve a publicação do frontend em S3 e CloudFront previamente provisionados.
 
 ## Estado atual
 

@@ -20,13 +20,33 @@ quando indicado.
 | `infra/.env.example` | Exemplo de configuração do Compose e do deploy web |
 | `infra/resources/s3` | Bootstrap do bucket de state; usa state local e workspaces `dev` e `prod` |
 | `infra/resources/vpc` | Rede com seis subnets, duas AZs, um NAT compartilhado, um IGW e três Route Tables |
-| `infra/env/dev` | Provider S3/EC2 apontando para o Floci e chamada do módulo VPC |
-| `infra/env/prod` | Provider e backend AWS; **ainda não chama o módulo VPC nem declara recursos** |
+| `infra/resources/security` | Security Groups do ALB, ECS e PostgreSQL |
+| `infra/env/dev` | Provider S3/EC2 apontando para o Floci e chamadas dos módulos VPC e security |
+| `infra/env/prod` | Provider e backend AWS e chamadas dos mesmos módulos VPC e security |
 | `infra/deploy-web.sh` | Publicação do frontend em S3 e invalidação do CloudFront já existentes |
 
 Os dois ambientes usam `us-east-1`, tags globais `IaC` e `Environment`, e chaves
 de state distintas. A aplicação local funciona independentemente do Terraform:
 criar a rede no Floci não publica a API nem o frontend.
+
+O módulo `security` recebe `module.vpc.vpc_id` e herda as tags dinâmicas do
+provider. Os ambientes expõem `sg_alb_id`, `sg_ecs_id` e `sg_db_id`:
+
+- `sg-alb`: entrada TCP 80 da prefix list gerenciada do CloudFront; saída TCP 8080 para `sg-ecs`.
+- `sg-ecs`: entrada TCP 8080 de `sg-alb`; saída TCP 5432 para `sg-db` e TCP 443 para `0.0.0.0/0`, incluindo destinos externos via NAT.
+- `sg-db`: entrada TCP 5432 de `sg-ecs`, sem regras de saída. As respostas são permitidas pelo comportamento stateful dos SGs.
+
+A origem HTTP do ALB usa `com.amazonaws.global.cloudfront.origin-facing`,
+consultada pelo nome em cada ambiente. A [AWS permite essa prefix list antes da
+criação do VPC Origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html).
+O SG `CloudFront-VPCOrigins-Service-SG`, mais restritivo, só pode ser referenciado
+depois que o CloudFront o criar. A [documentação do Floci](https://floci.io/floci/services/ec2/#prefix-lists)
+descreve suporte à lista e às regras com essa origem; a lista está incluída na
+[versão 2.6.0](https://github.com/floci-io/floci/releases/tag/2.6.0).
+
+Este módulo cria somente SGs e suas regras. A associação aos futuros ALB, ECS e
+RDS deve usar os outputs. Subnets privadas e `publicly_accessible = false` no
+futuro RDS complementam a restrição de acesso do banco.
 
 ## 1. Subir a aplicação local
 
@@ -157,9 +177,9 @@ o plano antes de confirmar.
 
 ## 4. Terraform prod — AWS
 
-**Estado atual:** `infra/env/prod` contém somente provider, backend e variáveis.
-O fluxo abaixo inicializa e aplica essa configuração; ele ainda não cria a rede
-nem publica a aplicação. Se houver recursos em um state preexistente sem os
+**Estado atual:** `infra/env/prod` chama os módulos existentes de rede e security.
+O fluxo abaixo provisiona a rede e os Security Groups; ainda não publica a
+aplicação. Se houver recursos em um state preexistente sem os
 respectivos blocos na configuração, o plano pode propor removê-los: nesse caso,
 não confirme o `apply` sem corrigir a configuração.
 
