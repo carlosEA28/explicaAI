@@ -41,9 +41,7 @@ crash.log
 !.env.template
 
 # Pastas específicas de ambiente (se houver)
-dev/
 staging/
-prod/
 homolog/
 qa/
 
