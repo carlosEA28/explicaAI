@@ -7,6 +7,7 @@ O ExplicaAI é um laboratório para praticar desenvolvimento e deploy em nuvem d
 - `backend/`: API em Go, na porta 8080, e configuração Docker Compose para PostgreSQL.
 - `web/frontend/`: aplicação web em React e Vite.
 - `web/mobile/`: aplicativo Expo e React Native.
+- `infra/`: Terraform para dev (Floci) e prod (AWS), Compose da aplicação e script de deploy web. Consulte o [guia de infraestrutura](infra/README.md).
 
 A API acessa o PostgreSQL. Os clientes web e mobile consultam a API para exibir a biblioteca de resumos; a exclusão está conectada no frontend web.
 
@@ -54,7 +55,7 @@ Requisitos: Docker com Compose, Go, Node.js e npm.
 
 Cada componente pode servir para experimentar uma frente de deploy: hospedagem da API, banco gerenciado, publicação do frontend e distribuição do aplicativo mobile. Configure os clientes com a URL acessível da API e a API com a conexão ao banco do ambiente escolhido. Para uma página servida em HTTPS, use também uma URL HTTPS para a API.
 
-O repositório ainda não define infraestrutura ou pipeline de deploy para um provedor específico. O Compose fornecido sobe apenas o PostgreSQL e usa credenciais de desenvolvimento; configure credenciais e acesso adequados ao ambiente antes de publicá-lo.
+O [guia de infraestrutura](infra/README.md) reúne os comandos para subir a aplicação pelo Compose de `infra/`, iniciar o Floci, criar o bucket de state e executar `plan` e `apply` em dev e prod. O ambiente dev já chama o módulo de rede; prod ainda contém apenas provider, backend e variáveis. O guia também descreve a publicação do frontend em S3 e CloudFront previamente provisionados.
 
 ## Estado atual
 
