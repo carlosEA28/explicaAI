@@ -16,5 +16,12 @@ terraform {
 }
 
 provider "aws" {
+  default_tags {
+    tags = {
+      IaC         = "true"
+      Environment = var.explica-ai-env
+    }
+  }
+
   region = "us-east-1"
 }

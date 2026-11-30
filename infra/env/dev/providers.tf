@@ -28,6 +28,13 @@ terraform {
 }
 
 provider "aws" {
+  default_tags {
+    tags = {
+      IaC         = "true"
+      Environment = var.explica-ai-env
+    }
+  }
+
   region     = "us-east-1"
   access_key = "test"
   secret_key = "test"
@@ -38,6 +45,12 @@ provider "aws" {
   s3_use_path_style           = true
 
   endpoints {
-    s3 = "http://localhost:4566"
+    ec2 = "http://localhost:4566"
+    s3  = "http://localhost:4566"
   }
+}
+
+module "vpc" {
+  source                    = "../../resources/vpc"
+  explica-ai-vpc-cidr-block = var.explica-ai-vpc-cidr-block
 }
