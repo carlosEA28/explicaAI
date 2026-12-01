@@ -21,8 +21,9 @@ quando indicado.
 | `infra/resources/s3` | Bootstrap do bucket de state; usa state local e workspaces `dev` e `prod` |
 | `infra/resources/vpc` | Rede com seis subnets, duas AZs, um NAT compartilhado, um IGW e três Route Tables |
 | `infra/resources/security` | Security Groups do ALB, ECS e PostgreSQL |
-| `infra/env/dev` | Provider S3/EC2 apontando para o Floci e chamadas dos módulos VPC e security |
-| `infra/env/prod` | Provider e backend AWS e chamadas dos mesmos módulos VPC e security |
+| `infra/resources/storage` | Buckets privados de frontend, APKs e mídia das aplicações |
+| `infra/env/dev` | Provider S3/EC2 apontando para o Floci e chamadas dos módulos VPC, security e storage |
+| `infra/env/prod` | Provider e backend AWS e chamadas dos mesmos módulos VPC, security e storage |
 | `infra/deploy-web.sh` | Publicação do frontend em S3 e invalidação do CloudFront já existentes |
 
 Os dois ambientes usam `us-east-1`, tags globais `IaC` e `Environment`, e chaves
@@ -47,6 +48,17 @@ descreve suporte à lista e às regras com essa origem; a lista está incluída 
 Este módulo cria somente SGs e suas regras. A associação aos futuros ALB, ECS e
 RDS deve usar os outputs. Subnets privadas e `publicly_accessible = false` no
 futuro RDS complementam a restrição de acesso do banco.
+
+O módulo `storage` cria `explicai-frontend-<ambiente>-<sufixo>`,
+`explicai-mobile-<ambiente>-<sufixo>` e `explicai-media-<ambiente>-<sufixo>`.
+O provider gera nomes únicos e os preserva no state. Todos têm bloqueio público,
+ACLs desabilitadas, criptografia AES256 e versionamento. O bucket de state
+continua exclusivamente no bootstrap `resources/s3`.
+
+O output `storage_buckets` contém nome, ARN e domínio regional por finalidade.
+Para dispensar mídia, defina `create_media_bucket = false` no `terraform.tfvars`
+do ambiente. O padrão cria os três buckets. Veja decisões, testes e consulta dos
+outputs no [README de Storage](resources/storage/README.md).
 
 ## 1. Subir a aplicação local
 
@@ -149,7 +161,7 @@ Revise o plano e confirme com `yes` no `apply`. Preserve o state local em
 `infra/resources/s3/terraform.tfstate.d/dev/`; ele controla o bucket do backend.
 Ao repetir o bootstrap, selecione sempre o workspace `dev` e informe o endpoint.
 
-### Criar ou atualizar a rede
+### Criar ou atualizar a infraestrutura
 
 ```sh
 terraform -chdir=infra/env/dev init
@@ -177,8 +189,8 @@ o plano antes de confirmar.
 
 ## 4. Terraform prod — AWS
 
-**Estado atual:** `infra/env/prod` chama os módulos existentes de rede e security.
-O fluxo abaixo provisiona a rede e os Security Groups; ainda não publica a
+**Estado atual:** `infra/env/prod` chama os módulos de rede, security e storage.
+O fluxo abaixo provisiona a rede, os Security Groups e os buckets privados; ainda não publica a
 aplicação. Se houver recursos em um state preexistente sem os
 respectivos blocos na configuração, o plano pode propor removê-los: nesse caso,
 não confirme o `apply` sem corrigir a configuração.
@@ -270,7 +282,7 @@ docker stop explicaai-floci
 docker start explicaai-floci
 ```
 
-Para remover apenas a rede emulada, com o Floci em execução:
+Para remover a infraestrutura emulada do ambiente, com o Floci em execução:
 
 ```sh
 terraform -chdir=infra/env/dev plan -destroy
@@ -279,5 +291,7 @@ terraform -chdir=infra/env/dev destroy
 
 Revise e confirme a destruição somente se quiser apagar esses recursos. Isso
 não remove a aplicação local nem o bucket criado por `resources/s3`.
+Os buckets das aplicações não são esvaziados automaticamente: objetos e versões
+existentes impedem a exclusão até serem removidos deliberadamente.
 O bucket de state tem `prevent_destroy = true`; preserve também os states
 locais do bootstrap. Não versione `.env`, credenciais, states ou planos salvos.

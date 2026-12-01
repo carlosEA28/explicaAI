@@ -37,3 +37,8 @@ output "sg_db_id" {
   description = "ID do Security Group do PostgreSQL privado."
   value       = module.security.sg_db_id
 }
+
+output "storage_buckets" {
+  description = "Nome, ARN e domínio regional dos buckets das aplicações, por finalidade."
+  value       = module.storage.buckets
+}
